@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Y Rook Ddu World Championship • Official Results &amp; Live Timing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tesseract.js Browser OCR Engine for Tracker Cam -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- Google Fonts: Titillium Web & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        f1: ['"Titillium Web"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        f1red: '#E10600',
+                        f1dark: '#0B0D12',
+                        f1panel: '#141720',
+                        f1row: '#1B1F2B',
+                        f1purple: '#A855F7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090A0F;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(225, 6, 0, 0.09) 0%, transparent 40%),
+                radial-gradient(circle at 88% 90%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
+                linear-gradient(135deg, #0b0d12 25%, #0e1118 25%, #0e1118 50%, #0b0d12 50%, #0b0d12 75%, #0e1118 75%, #0e1118 100%);
+            background-size: 100% 100%, 100% 100%, 16px 16px;
+            font-family: 'Titillium Web', sans-serif;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .f1-header-clip {
+            clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+        }
+
+        .f1-badge-skew {
+            transform: skewX(-14deg);
+        }
+
+        .f1-badge-unskew {
+            transform: skewX(14deg);
+        }
+
+        .f1-card-glass {
+            background: rgba(20, 23, 32, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.78);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes purplePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.45); }
+            50% { box-shadow: 0 0 18px 2px rgba(168, 85, 247, 0.35); }
+        }
+
+        .fastest-lap-glow {
+            animation: purplePulse 2.8s infinite ease-in-out;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-ticker {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 28s linear infinite;
+        }
+
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+
+        /* Clean Screenshot Mode */
+        body.clean-mode #top-navbar,
+        body.clean-mode #round-controls-bar,
+        body.clean-mode footer {
+            display: none !important;
+        }
+
+        body.clean-mode #restore-controls-btn {
+            opacity: 0.45;
+            pointer-events: auto;
+        }
+
+        body.clean-mode #restore-controls-btn:hover {
+            opacity: 1;
+        }
+
+        /* Number input arrow cleanup */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Custom sleek scrollbars */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F1219;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A3042;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3E4761;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-f1red selection:text-white">
+
+    <!-- Floating Restore Button (Visible in Broadcast Clean Mode) -->
+    <button id="restore-controls-btn" onclick="toggleCleanMode()"
+        class="fixed top-4 right-4 z-50 opacity-0 pointer-events-none transition-all duration-300 bg-f1panel/95 border border-white/20 text-xs font-bold uppercase tracking-widest px-3.5 py-2 rounded-lg text-slate-200 hover:text-white hover:border-f1red flex items-center gap-2 shadow-xl">
+        <svg class="w-4 h-4 text-f1red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        Exit Clean View
+    </button>
+
+    <!-- Custom Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- TOP BROADCAST COMMAND BAR -->
+    <header id="top-navbar" class="sticky top-0 z-40 bg-[#0D1017]/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Series Brand Identity -->
+            <div class="flex items-center gap-3">
+                <div id="nav-yrd-logo" class="shrink-0"></div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black uppercase italic tracking-wide text-sm sm:text-base text-white leading-none">The Y Rook Ddu World Championship</span>
+                        <span id="sync-status-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Synced
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-semibold tracking-wider uppercase mt-0.5">Official Timing &amp; Race Control</p>
+                </div>
+            </div>
+
+            <!-- Main Mode Switcher Tabs -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 bg-[#161A24] p-1 rounded-xl border border-white/10">
+                <button id="tab-standings" onclick="switchView('standings')"
+                    class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider transition flex items-center gap-1.5 bg-white text-[#0B0D12] shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Broadcast Standings</span>
+                </button>
+
+                <button id="tab-live" onclick="switchView('live')"
+                    class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-white/5">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-f1red opacity-85"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-f1red"></span>
+                    </span>
+                    <span>Live GP Mode</span>
+                </button>
+
+                <button id="tab-roster" onclick="switchView('roster')"
+                    class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span class="hidden md:inline">Drivers &amp; Teams</span>
+                    <span class="md:hidden">Roster</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: BROADCAST STANDINGS & MONTHLY GP ARCHIVE
+    ====================================================================== -->
+    <section id="view-standings" class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 flex-1 flex flex-col justify-center">
+        
+        <!-- Round Selector & Broadcast Controls -->
+        <div id="round-controls-bar" class="mb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#131620]/90 border border-white/10 rounded-xl p-3">
+            <!-- Round Selector Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" id="round-selector-pills">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="btn-heat-breakdown" onclick="openHeatModal()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Heat Splits
+                </button>
+
+                <button onclick="toggleGapMode()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-f1red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                    </svg>
+                    <span id="gap-mode-label">Gap: Leader</span>
+                </button>
+
+                <button id="btn-delete-round" onclick="deleteSelectedRound()"
+                    class="hidden px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 transition flex items-center gap-1.5"
+                    title="Delete this round">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span>Delete Round</span>
+                </button>
+
+                <button onclick="toggleCleanMode()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-f1red hover:bg-red-600 text-white transition flex items-center gap-1.5 shadow-md shadow-red-950/40">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                    Clean Broadcast View
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN BROADCAST TIMING TOWER CARD -->
+        <div class="f1-card-glass rounded-2xl overflow-hidden border border-white/15">
+            <!-- Top Red/Purple Broadcast Accent Bar -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-f1red via-red-500 to-f1purple"></div>
+
+            <!-- Broadcast Header -->
+            <div class="px-5 sm:px-8 py-5 sm:py-6 bg-gradient-to-r from-[#161A26] via-[#131722] to-[#1A1328] border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div id="tower-yrd-logo" class="shrink-0"></div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="broadcast-series-kicker" class="text-[11px] font-black uppercase tracking-[0.22em] text-f1red">The Y Rook Ddu World Championship</span>
+                            <span class="text-white/25">•</span>
+                            <span id="broadcast-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Official Timing Tower</span>
+                        </div>
+                        <h1 id="broadcast-title" class="text-2xl sm:text-4xl font-black uppercase italic tracking-tight text-white leading-none mt-1">
+                            Round 1 • Circuit of the Americas
+                        </h1>
+                        <p id="broadcast-meta" class="text-xs text-slate-400 font-semibold mt-1.5">
+                            8 Heat Slots • Ordered by Total Laps Completed
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Purple Fastest Lap Award Callout Card -->
+                <div class="fastest-lap-glow bg-gradient-to-r from-[#211336] to-[#181226] border border-purple-500/45 rounded-xl px-4 py-3 flex items-center gap-3.5 shrink-0">
+                    <div class="w-10 h-10 rounded-lg bg-f1purple flex items-center justify-center text-white shadow-lg shadow-purple-950/60 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <circle cx="12" cy="13" r="8" />
+                            <path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6M12 2v3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div id="fl-callout-label" class="text-[10px] font-black uppercase tracking-[0.2em] text-purple-300">Fastest Lap Award</div>
+                        <div id="fl-callout-value" class="flex flex-wrap items-center gap-2 mt-0.5">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column Headers -->
+            <div class="grid grid-cols-12 items-center px-4 sm:px-7 py-2.5 bg-[#0E1118] border-b border-white/10 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                <div class="col-span-2 sm:col-span-1 text-center">Pos</div>
+                <div class="col-span-5 sm:col-span-4 pl-2">Driver / Constructor</div>
+                <div class="col-span-3 sm:col-span-2 text-right">Total Laps</div>
+                <div class="col-span-2 sm:col-span-2 text-right">Gap</div>
+                <div id="col-header-fl" class="hidden sm:block sm:col-span-3 text-right pr-1">Fastest Lap</div>
+            </div>
+
+            <!-- Ranked Driver Rows -->
+            <div id="standings-rows" class="divide-y divide-white/[0.06]">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Yet to Race / Pending Section -->
+            <div id="yet-to-race-section" class="bg-[#0F121A] border-t border-white/10 px-4 sm:px-7 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span class="text-xs font-black uppercase tracking-widest text-amber-300">Yet to Race / Pending</span>
+                </div>
+                <div id="yet-to-race-list" class="flex flex-wrap items-center gap-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Live Broadcast Ticker Footer -->
+            <div class="bg-[#090B10] border-t border-white/10 py-2 overflow-hidden flex items-center">
+                <div class="px-3 py-0.5 bg-f1red text-white text-[10px] font-black uppercase tracking-widest shrink-0 ml-3 rounded">
+                    RACE CONTROL
+                </div>
+                <div class="overflow-hidden flex-1 ml-2">
+                    <div id="broadcast-ticker-content" class="animate-ticker text-xs font-extrabold uppercase tracking-wider text-slate-300 whitespace-nowrap">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: LIVE GP MODE (HEAT ENTRY, TRACKER CAM & LIVE TIMING TOWER)
+    ====================================================================== -->
+    <section id="view-live" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 flex-1">
+        
+        <!-- Live GP Session Metadata & Publishing Controls -->
+        <div class="f1-card-glass rounded-2xl p-4 sm:p-5 mb-5 border border-white/15">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Grand Prix / Circuit Title</label>
+                        <input id="live-gp-name" type="text" oninput="handleLiveMetaChange()"
+                            class="w-full bg-[#0D1017] border border-white/15 focus:border-f1red rounded-lg px-3 py-2 text-sm font-black uppercase text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Session Date / Month</label>
+                        <input id="live-gp-date" type="text" oninput="handleLiveMetaChange()"
+                            class="w-full bg-[#0D1017] border border-white/15 focus:border-f1red rounded-lg px-3 py-2 text-sm font-bold text-slate-200 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="addHeatRow()"
+                        class="px-3.5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
+                        + Add Heat
+                    </button>
+                    <button onclick="resetLiveDraft()"
+                        class="px-3.5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-white/5 hover:bg-red-500/20 border border-white/10 text-slate-300 hover:text-red-300 transition">
+                        Clear Sheet
+                    </button>
+                    <button onclick="publishLiveGP()"
+                        class="px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider bg-gradient-to-r from-f1red to-red-600 hover:from-red-500 hover:to-red-600 text-white shadow-lg shadow-red-950/50 transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>Publish &amp; Post GP Results</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Grid Selection -->
+            <div class="pt-3.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-2">Active Drivers for This GP (Toggle DNP / Sitting Out)</div>
+                <div id="live-driver-toggles" class="flex flex-wrap gap-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TRACKER CAM OCR PANEL (COLLAPSIBLE HARDWARE RELAY) -->
+        <div class="f1-card-glass rounded-2xl mb-5 overflow-hidden border border-sky-500/25">
+            <div class="px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#131B29] via-[#151A26] to-[#1A1628] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-500/35 flex items-center justify-center text-sky-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-black uppercase italic tracking-wide text-base sm:text-lg text-white leading-none">Tracker Cam LCD Relay</h2>
+                            <span id="ocr-engine-badge" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                                Standby
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Reads Laps (top) &amp; Last Lap Time (bottom) for Lane 1 &amp; Lane 2, automatically updating Fastest Laps.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="btn-toggle-cam-panel" onclick="toggleTrackerCamDrawer()"
+                        class="px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 transition flex items-center gap-1.5">
+                        <span id="cam-drawer-label">Open Tracker Cam</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expandable Tracker Cam Workspace -->
+            <div id="tracker-cam-drawer" class="hidden p-4 sm:p-6 bg-[#0F131C]/90">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    
+                    <!-- Left 7 Cols: Live Webcam Viewport & Draggable ROI Boxes -->
+                    <div class="lg:col-span-7 flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#161B26] border border-white/10 rounded-xl p-2.5">
+                            <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+                                <select id="cam-device-select" onchange="switchCameraDevice()"
+                                    class="w-full bg-[#0D1017] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-200 outline-none">
+                                    <option value="">Default Webcam / Camera</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="btn-start-cam" onclick="toggleTrackerCamera()"
+                                    class="px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow transition flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-white"></span>
+                                    <span>Enable Camera</span>
+                                </button>
+                                <label class="px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 transition cursor-pointer"
+                                    title="Snap or upload a photo of the tracker screen if embedded preview blocks webcam">
+                                    <span>Photo / Snap</span>
+                                    <input id="cam-photo-input" type="file" accept="image/*" capture="environment" onchange="handleTrackerPhotoUpload(event)" class="hidden">
+                                </label>
+                                <button onclick="resetRoiBoxes()"
+                                    class="px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition"
+                                    title="Reset Lane 1 & Lane 2 crop boxes">
+                                    Reset Boxes
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Camera Stage with Interactive Crop Boxes -->
+                        <div id="cam-stage" class="relative w-full aspect-video bg-[#080A0F] rounded-xl overflow-hidden border border-white/15 select-none flex items-center justify-center">
+                            <video id="tracker-video" autoplay playsinline muted class="w-full h-full object-contain hidden"></video>
+                            <img id="tracker-snapshot-img" alt="Tracker Snapshot" class="w-full h-full object-contain hidden" />
+                            
+                            <!-- Placeholder when camera is off -->
+                            <div id="cam-placeholder" class="text-center p-5 max-w-md">
+                                <svg class="w-9 h-9 text-slate-600 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Camera Feed Inactive</p>
+                                <p id="cam-status-message" class="text-[11px] text-slate-400 mt-1">Click <span class="text-emerald-400 font-bold">Enable Camera</span>, or use <span class="text-sky-400 font-bold">Photo / Snap</span> if this preview window restricts webcam hardware.</p>
+                            </div>
+
+                            <!-- Draggable & Resizable ROI Box 1: L1 LAPS (TOP LEFT) -->
+                            <div id="roi-box-1" data-roi="1"
+                                class="hidden absolute border-2 border-sky-400 bg-sky-500/15 rounded cursor-move shadow-[0_0_0_1px_rgba(0,0,0,0.85)]"
+                                style="left: 12%; top: 16%; width: 32%; height: 28%;">
+                                <div class="px-1.5 py-0.5 bg-sky-400 text-slate-950 text-[9px] font-black uppercase tracking-wider inline-block rounded-br">
+                                    L1 Laps (Top)
+                                </div>
+                                <div data-resize="1" class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-sky-400 rounded-tl cursor-nwse-resize"></div>
+                            </div>
+
+                            <!-- Draggable & Resizable ROI Box 2: L1 LAST LAP TIME (BOTTOM LEFT) -->
+                            <div id="roi-box-2" data-roi="2"
+                                class="hidden absolute border-2 border-purple-400 bg-purple-500/15 rounded cursor-move shadow-[0_0_0_1px_rgba(0,0,0,0.85)]"
+                                style="left: 12%; top: 54%; width: 32%; height: 28%;">
+                                <div class="px-1.5 py-0.5 bg-purple-400 text-slate-950 text-[9px] font-black uppercase tracking-wider inline-block rounded-br">
+                                    L1 Time (Btm)
+                                </div>
+                                <div data-resize="2" class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-purple-400 rounded-tl cursor-nwse-resize"></div>
+                            </div>
+
+                            <!-- Draggable & Resizable ROI Box 3: L2 LAPS (TOP RIGHT) -->
+                            <div id="roi-box-3" data-roi="3"
+                                class="hidden absolute border-2 border-amber-400 bg-amber-500/15 rounded cursor-move shadow-[0_0_0_1px_rgba(0,0,0,0.85)]"
+                                style="left: 56%; top: 16%; width: 32%; height: 28%;">
+                                <div class="px-1.5 py-0.5 bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider inline-block rounded-br">
+                                    L2 Laps (Top)
+                                </div>
+                                <div data-resize="3" class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-amber-400 rounded-tl cursor-nwse-resize"></div>
+                            </div>
+
+                            <!-- Draggable & Resizable ROI Box 4: L2 LAST LAP TIME (BOTTOM RIGHT) -->
+                            <div id="roi-box-4" data-roi="4"
+                                class="hidden absolute border-2 border-fuchsia-400 bg-fuchsia-500/15 rounded cursor-move shadow-[0_0_0_1px_rgba(0,0,0,0.85)]"
+                                style="left: 56%; top: 54%; width: 32%; height: 28%;">
+                                <div class="px-1.5 py-0.5 bg-fuchsia-400 text-slate-950 text-[9px] font-black uppercase tracking-wider inline-block rounded-br">
+                                    L2 Time (Btm)
+                                </div>
+                                <div data-resize="4" class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-fuchsia-400 rounded-tl cursor-nwse-resize"></div>
+                            </div>
+                        </div>
+
+                        <!-- High-Contrast OCR Pre-Processing Previews (All 4 Zones) + Threshold Slider -->
+                        <div class="bg-[#161B26] border border-white/10 rounded-xl p-3 flex flex-col gap-3">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-sky-400">L1 Laps (Top)</span>
+                                        <span id="ocr-raw-1" class="text-[9px] font-mono text-slate-400">—</span>
+                                    </div>
+                                    <canvas id="ocr-preview-1" width="120" height="46" class="w-full h-10 bg-white rounded border border-sky-500/40 object-contain"></canvas>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-purple-400">L1 Time (Btm)</span>
+                                        <span id="ocr-raw-2" class="text-[9px] font-mono text-slate-400">—</span>
+                                    </div>
+                                    <canvas id="ocr-preview-2" width="120" height="46" class="w-full h-10 bg-white rounded border border-purple-500/40 object-contain"></canvas>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-400">L2 Laps (Top)</span>
+                                        <span id="ocr-raw-3" class="text-[9px] font-mono text-slate-400">—</span>
+                                    </div>
+                                    <canvas id="ocr-preview-3" width="120" height="46" class="w-full h-10 bg-white rounded border border-amber-500/40 object-contain"></canvas>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-fuchsia-400">L2 Time (Btm)</span>
+                                        <span id="ocr-raw-4" class="text-[9px] font-mono text-slate-400">—</span>
+                                    </div>
+                                    <canvas id="ocr-preview-4" width="120" height="46" class="w-full h-10 bg-white rounded border border-fuchsia-500/40 object-contain"></canvas>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mb-1">
+                                    <span>LCD Contrast Threshold</span>
+                                    <span id="ocr-threshold-val" class="font-mono text-sky-400">115</span>
+                                </div>
+                                <input id="ocr-threshold-slider" type="range" min="40" max="210" value="115"
+                                    oninput="document.getElementById('ocr-threshold-val').textContent = this.value"
+                                    class="w-full accent-sky-400 cursor-pointer">
+                                <p class="text-[10px] text-slate-500 mt-0.5">Adjust until all 4 LCD boxes show sharp black numbers on a clean white background.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: Heat Assignment & Live OCR Relay Controls -->
+                    <div class="lg:col-span-5 bg-[#151A25] border border-white/10 rounded-xl p-4 flex flex-col gap-3.5">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-400">Target Heat &amp; Track Pairing</span>
+                            <h3 class="text-base font-black uppercase italic text-white">Assign Active Track Cars</h3>
+                        </div>
+
+                        <!-- Target Heat Number Selector -->
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Current Heat Number</label>
+                            <select id="ocr-target-heat"
+                                class="w-full bg-[#0D1017] border border-white/15 focus:border-sky-400 rounded-lg px-3 py-2 text-xs font-extrabold uppercase text-white outline-none">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Inside & Outside Driver Pairings (Laps + Last Lap + Best Heat Lap) -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="bg-[#0D1017] border border-sky-500/30 rounded-lg p-2.5 flex flex-col gap-1.5">
+                                <label class="block text-[10px] font-black uppercase tracking-wider text-sky-400">Lane 1 (Inside)</label>
+                                <select id="ocr-driver-inside" onchange="resetOcrSessionBest(1)"
+                                    class="w-full bg-[#161B26] border border-white/10 rounded px-2 py-1.5 text-xs font-bold text-white outline-none">
+                                    <!-- Populated dynamically -->
+                                </select>
+                                <div class="pt-1 border-t border-white/5 flex items-baseline justify-between">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Laps (Top):</span>
+                                    <span id="ocr-read-1" class="font-mono font-black text-lg text-sky-300 tabular-nums">—</span>
+                                </div>
+                                <div class="flex items-baseline justify-between">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Last Lap:</span>
+                                    <span id="ocr-time-1" class="font-mono font-bold text-sm text-purple-300 tabular-nums">—</span>
+                                </div>
+                                <div class="flex items-baseline justify-between bg-purple-500/10 border border-purple-500/25 rounded px-1.5 py-0.5">
+                                    <span class="text-[9px] uppercase font-extrabold text-purple-300">Fastest:</span>
+                                    <span id="ocr-best-1" class="font-mono font-black text-xs text-white tabular-nums">—</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#0D1017] border border-amber-500/30 rounded-lg p-2.5 flex flex-col gap-1.5">
+                                <label class="block text-[10px] font-black uppercase tracking-wider text-amber-400">Lane 2 (Outside)</label>
+                                <select id="ocr-driver-outside" onchange="resetOcrSessionBest(2)"
+                                    class="w-full bg-[#161B26] border border-white/10 rounded px-2 py-1.5 text-xs font-bold text-white outline-none">
+                                    <!-- Populated dynamically -->
+                                </select>
+                                <div class="pt-1 border-t border-white/5 flex items-baseline justify-between">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Laps (Top):</span>
+                                    <span id="ocr-read-3" class="font-mono font-black text-lg text-amber-300 tabular-nums">—</span>
+                                </div>
+                                <div class="flex items-baseline justify-between">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">Last Lap:</span>
+                                    <span id="ocr-time-2" class="font-mono font-bold text-sm text-fuchsia-300 tabular-nums">—</span>
+                                </div>
+                                <div class="flex items-baseline justify-between bg-purple-500/10 border border-purple-500/25 rounded px-1.5 py-0.5">
+                                    <span class="text-[9px] uppercase font-extrabold text-purple-300">Fastest:</span>
+                                    <span id="ocr-best-2" class="font-mono font-black text-xs text-white tabular-nums">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Auto-Relay Toggle & Manual Apply Buttons -->
+                        <div class="bg-[#0D1017] border border-white/10 rounded-lg p-3 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-extrabold uppercase text-white">Live Auto-Relay</div>
+                                <div class="text-[10px] text-slate-400">Updates heat laps &amp; overwrites fastest lap live</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input id="ocr-auto-relay-toggle" type="checkbox" checked class="sr-only peer">
+                                <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button onclick="scanTrackerOnce()"
+                                class="px-3 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
+                                Scan Now
+                            </button>
+                            <button onclick="applyOcrReadingsToHeat()"
+                                class="px-3 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-950/50 transition">
+                                Apply To Heat
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- SPLIT VIEW: LEFT = HEAT DATA ENTRY GRID | RIGHT = REAL-TIME TIMING TOWER -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+            
+            <!-- Left 7 Cols: Heat & Fastest Lap Entry Matrix -->
+            <div class="xl:col-span-7 f1-card-glass rounded-2xl overflow-hidden">
+                <div class="px-5 py-3.5 bg-[#161A24] border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-f1red animate-ping"></span>
+                        <h2 class="font-black uppercase italic tracking-wide text-lg text-white">YRD Live Telemetry &amp; Heat Entry</h2>
+                    </div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Auto-Saves Draft</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse" id="live-entry-table">
+                        <!-- Populated dynamically -->
+                    </table>
+                </div>
+
+                <div class="px-5 py-3 bg-[#0F1219] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <span>Tip: Enter laps per heat/lane (e.g. <code class="text-slate-200 font-mono">31.2</code>). Totals calculate live.</span>
+                    <span class="text-purple-400 font-bold">Lowest Fastest Lap (s) automatically earns Purple Badge</span>
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Real-Time F1 Broadcast Timing Tower Preview -->
+            <div class="xl:col-span-5 f1-card-glass rounded-2xl overflow-hidden sticky top-20">
+                <div class="h-1 w-full bg-gradient-to-r from-f1red via-f1purple to-f1red"></div>
+                <div class="px-4 py-3 bg-[#161A24] border-b border-white/10 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="live-yrd-logo" class="shrink-0"></div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="px-1.5 py-0.5 rounded bg-f1red text-white text-[10px] font-black uppercase tracking-widest">LIVE</span>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Timing Tower</span>
+                            </div>
+                            <h3 id="live-preview-title" class="font-black uppercase italic text-base sm:text-lg text-white leading-tight mt-0.5 truncate">
+                                Round 2 • Monthly Grand Prix
+                            </h3>
+                        </div>
+                    </div>
+                    <div id="live-preview-fl-pill" class="text-right shrink-0">
+                        <!-- Dynamic fastest lap indicator -->
+                    </div>
+                </div>
+
+                <div id="live-tower-rows" class="divide-y divide-white/[0.06]">
+                    <!-- Real-time live standings rows -->
+                </div>
+
+                <div id="live-tower-dnp" class="bg-[#0E1118] border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+                    <!-- Drivers sitting out this GP -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: DRIVER & TEAM ROSTER MANAGER
+    ====================================================================== -->
+    <section id="view-roster" class="hidden max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 flex-1">
+        <div class="f1-card-glass rounded-2xl overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-f1red to-red-600"></div>
+            <div class="px-6 py-5 bg-[#161A24] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-f1red">Paddock &amp; Constructors</span>
+                    <h2 class="text-2xl sm:text-3xl font-black uppercase italic text-white">Driver &amp; Team Roster</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Assign constructor teams to active drivers or add new entrants for upcoming monthly GPs.</p>
+                </div>
+
+                <!-- Add New Driver Form -->
+                <form onsubmit="addNewDriver(event)" class="flex flex-wrap items-center gap-2">
+                    <input id="new-driver-name" type="text" required placeholder="New Driver Name..."
+                        class="bg-[#0F1219] border border-white/15 focus:border-f1red rounded-lg px-3 py-2 text-sm font-bold text-white outline-none">
+                    <select id="new-driver-team"
+                        class="bg-[#0F1219] border border-white/15 focus:border-f1red rounded-lg px-3 py-2 text-sm font-bold text-white outline-none">
+                        <option value="McLaren|#FF8000">McLaren</option>
+                        <option value="Ferrari|#E8002D">Ferrari</option>
+                        <option value="Mercedes Benz|#27F4D2">Mercedes Benz</option>
+                        <option value="GT|#5E8FAA">GT</option>
+                        <option value="Ford|#005AFF">Ford</option>
+                        <option value="Aston Martin|#229971">Aston Martin</option>
+                        <option value="Red Bull Racing|#3671C6">Red Bull Racing</option>
+                        <option value="Independent|#94A3B8">Independent / Unassigned</option>
+                    </select>
+                    <button type="submit"
+                        class="bg-f1red hover:bg-red-600 text-white font-extrabold uppercase tracking-wider text-xs px-4 py-2.5 rounded-lg shadow transition">
+                        + Add Driver
+                    </button>
+                </form>
+            </div>
+
+            <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-3" id="roster-cards-grid">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MODAL: HEAT-BY-HEAT TELEMETRY BREAKDOWN
+    ====================================================================== -->
+    <div id="heat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+        <div class="f1-card-glass rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-white/15">
+            <div class="px-5 py-4 bg-[#161A24] border-b border-white/10 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-f1red">Official FIA Telemetry Sheet</span>
+                    <h3 id="heat-modal-title" class="text-xl sm:text-2xl font-black uppercase italic text-white">Heat-by-Heat Lap Breakdown</h3>
+                </div>
+                <button onclick="closeHeatModal()" class="p-2 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="overflow-auto p-4 sm:p-6" id="heat-modal-body">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 text-[11px] text-slate-500 uppercase tracking-widest">
+        <div id="footer-yrd-logo"></div>
+        <span>The Y Rook Ddu World Championship • Broadcast Timing &amp; Telemetry System</span>
+    </footer>
+
+    <!-- =====================================================================
+         APPLICATION STATE, FIREBASE PERSISTENCE & BROADCAST ENGINE
+    ====================================================================== -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+        // Constructor color presets
+        const TEAM_PRESETS = {
+            "McLaren": "#FF8000",
+            "Ferrari": "#E8002D",
+            "Mercedes Benz": "#27F4D2",
+            "GT": "#5E8FAA",
+            "Ford": "#005AFF",
+            "Aston Martin": "#229971",
+            "Red Bull Racing": "#3671C6",
+            "Independent": "#94A3B8"
+        };
+
+        // Initial Driver Roster (Tyler omitted per series rules; Nathan & Emrys included as Yet to Race)
+        const DEFAULT_ROSTER = [
+            { id: "david", name: "David", team: "McLaren", color: "#FF8000" },
+            { id: "matt", name: "Matt", team: "Ferrari", color: "#E8002D" },
+            { id: "ryan", name: "Ryan", team: "Ferrari", color: "#E8002D" },
+            { id: "peapa", name: "Peapa", team: "Mercedes Benz", color: "#27F4D2" },
+            { id: "lawrence", name: "Lawrence", team: "GT", color: "#5E8FAA" },
+            { id: "patrick", name: "Patrick", team: "GT", color: "#5E8FAA" },
+            { id: "bill", name: "Bill", team: "Ford", color: "#005AFF" },
+            { id: "nathan", name: "Nathan", team: "Independent", color: "#94A3B8" },
+            { id: "emrys", name: "Emrys", team: "Independent", color: "#94A3B8" }
+        ];
+
+        // Pre-loaded Round 1 Official Data from User's Spreadsheet
+        const DEFAULT_ROUNDS = [
+            {
+                id: "round-1",
+                roundNumber: 1,
+                name: "Round 1 • Circuit of the Americas",
+                circuit: "Circuit of the Americas",
+                date: "January 2026",
+                status: "COMPLETED",
+                heats: [
+                    { heat: 1, lane: "Inside" },
+                    { heat: 1, lane: "Outside" },
+                    { heat: 2, lane: "Inside" },
+                    { heat: 2, lane: "Outside" },
+                    { heat: 3, lane: "Inside" },
+                    { heat: 3, lane: "Outside" },
+                    { heat: 4, lane: "Inside" },
+                    { heat: 4, lane: "Outside" }
+                ],
+                results: {
+                    david: {
+                        team: "McLaren",
+                        color: "#FF8000",
+                        heatLaps: [29.1, 31.1, 37.1, 37.1, 34.2, 28.2, 35.1, 36.2],
+                        fastestLap: 5.83,
+                        status: "FINISHED"
+                    },
+                    matt: {
+                        team: "Ferrari",
+                        color: "#E8002D",
+                        heatLaps: [31.1, 27.1, 31.2, 31.2, 32.2, 31.1, 33.2, 32.2],
+                        fastestLap: 5.69,
+                        status: "FINISHED"
+                    },
+                    ryan: {
+                        team: "Ferrari",
+                        color: "#E8002D",
+                        heatLaps: [27.1, 30.2, 31.2, 26.2, 31.2, 28.1, 29.1, 24.1],
+                        fastestLap: 5.99,
+                        status: "FINISHED"
+                    },
+                    peapa: {
+                        team: "Mercedes Benz",
+                        color: "#27F4D2",
+                        heatLaps: [26.2, 24.1, 25.1, 25.1, 27.1, 27.1, 30.2, 29.1],
+                        fastestLap: 6.04,
+                        status: "FINISHED"
+                    },
+                    lawrence: {
+                        team: "GT",
+                        color: "#5E8FAA",
+                        heatLaps: [25.2, 27.1, 20.1, 27.2, 24.1, 25.1, 27.1, 26.1],
+                        fastestLap: 6.94,
+                        status: "FINISHED"
+                    },
+                    patrick: {
+                        team: "GT",
+                        color: "#5E8FAA",
+                        heatLaps: [29.1, 20.2, 25.1, 25.1, 24.1, 23.2, 23.2, 22.1],
+                        fastestLap: 7.00,
+                        status: "FINISHED"
+                    },
+                    bill: {
+                        team: "Ford",
+                        color: "#005AFF",
+                        heatLaps: [21.2, 23.2, 21.1, 23.1, 21.1, 23.2, 23.2, 25.2],
+                        fastestLap: 6.57,
+                        status: "FINISHED"
+                    },
+                    nathan: {
+                        team: "Independent",
+                        color: "#94A3B8",
+                        heatLaps: [null, null, null, null, null, null, null, null],
+                        fastestLap: null,
+                        status: "YET_TO_RACE"
+                    },
+                    emrys: {
+                        team: "Independent",
+                        color: "#94A3B8",
+                        heatLaps: [null, null, null, null, null, null, null, null],
+                        fastestLap: null,
+                        status: "YET_TO_RACE"
+                    }
+                }
+            }
+        ];
+
+        function createDefaultLiveDraft(roundNumber, rosterList) {
+            const defaultHeats = [
+                { heat: 1, lane: "Inside" },
+                { heat: 1, lane: "Outside" },
+                { heat: 2, lane: "Inside" },
+                { heat: 2, lane: "Outside" },
+                { heat: 3, lane: "Inside" },
+                { heat: 3, lane: "Outside" },
+                { heat: 4, lane: "Inside" },
+                { heat: 4, lane: "Outside" }
+            ];
+            const entries = {};
+            rosterList.forEach(driver => {
+                entries[driver.id] = {
+                    active: true,
+                    heatLaps: Array(defaultHeats.length).fill(null),
+                    fastestLap: null
+                };
+            });
+            return {
+                name: `Round ${roundNumber} • Monthly Grand Prix`,
+                date: "Monthly GP",
+                heats: defaultHeats,
+                entries
+            };
+        }
+
+        function migrateRound1Branding(stateObj) {
+            if (!stateObj || !Array.isArray(stateObj.rounds)) return stateObj;
+            stateObj.rounds.forEach(roundItem => {
+                if (roundItem.id === "round-1" || roundItem.roundNumber === 1) {
+                    roundItem.name = "Round 1 • Circuit of the Americas";
+                    roundItem.circuit = "Circuit of the Americas";
+                }
+            });
+            return stateObj;
+        }
+
+        // Application State & View Variables
+        let appState = {
+            roster: JSON.parse(JSON.stringify(DEFAULT_ROSTER)),
+            rounds: JSON.parse(JSON.stringify(DEFAULT_ROUNDS)),
+            liveDraft: createDefaultLiveDraft(2, DEFAULT_ROSTER)
+        };
+        let currentView = 'standings';
+        let selectedRoundId = 'round-1';
+        let gapMode = 'leader';
+
+        // Persistence References
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'yrd-world-championship';
+        const LOCAL_STORAGE_KEY = 'yrd_world_championship_v2';
+        const LEGACY_STORAGE_KEY = 'f1_monthly_gp_state_v1';
+
+        // Custom Sweeping Motion Rook SVG Emblem Generator (#2 Logo Concept)
+        function createSweepingRookEmblem(tagText = 'YRD WC', size = 'md') {
+            const uid = 'rook_' + Math.random().toString(36).slice(2, 8);
+            const isLarge = size === 'lg';
+            const isSmall = size === 'sm';
+            const hasTag = Boolean(tagText && tagText.trim());
+
+            const iconSize = isLarge ? 'w-12 h-12' : isSmall ? 'w-7 h-7' : 'w-9 h-9';
+            const textSize = isLarge ? 'text-xl sm:text-2xl' : isSmall ? 'text-xs' : 'text-sm sm:text-base';
+            const padding = !hasTag
+                ? (isLarge ? 'p-2.5' : isSmall ? 'p-1.5' : 'p-2')
+                : (isLarge ? 'px-3.5 py-2' : isSmall ? 'px-2 py-1' : 'px-2.5 py-1.5');
+
+            return `
+                <div class="inline-flex items-center ${hasTag ? 'gap-2.5' : ''} bg-gradient-to-br from-[#232A38] via-[#181E29] to-[#11151E] border border-white/15 rounded-xl ${padding} shadow-lg select-none">
+                    <svg class="${iconSize} shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="${uid}_silverL" x1="20" y1="12" x2="40" y2="68" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#CBD5E1"/>
+                            </linearGradient>
+                            <linearGradient id="${uid}_silverR" x1="40" y1="12" x2="60" y2="68" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E2E8F0"/>
+                                <stop offset="100%" stop-color="#94A3B8"/>
+                            </linearGradient>
+                            <linearGradient id="${uid}_red" x1="8" y1="48" x2="74" y2="14" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#B91C1C"/>
+                                <stop offset="50%" stop-color="#E10600"/>
+                                <stop offset="100%" stop-color="#FF3B30"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Left Faceted Chess Rook Half -->
+                        <path d="M24 14 H30 V20 H34 V14 H40 V66 H20 V61 L26 56 L29 31 L24 27 Z" fill="url(#${uid}_silverL)"/>
+                        <!-- Right Faceted Chess Rook Half -->
+                        <path d="M40 14 H46 V20 H50 V14 H56 V27 L51 31 L54 56 L60 61 V66 H40 Z" fill="url(#${uid}_silverR)"/>
+                        <!-- Dark Cutout Separation Behind Motion Streaks -->
+                        <path d="M12 46 C26 52, 48 40, 72 15 L70 25 C48 48, 26 58, 12 49 Z" fill="#161C26"/>
+                        <!-- Sweeping Crimson Red Motion Streak -->
+                        <path d="M10 44 C25 51, 47 39, 73 13 C62 32, 40 50, 16 51 C10 51, 8 47, 10 44 Z" fill="url(#${uid}_red)"/>
+                        <!-- Crisp White Secondary Aero Streak -->
+                        <path d="M24 55 C42 52, 58 38, 70 22 C63 39, 46 54, 24 55 Z" fill="#FFFFFF"/>
+                    </svg>
+                    ${hasTag ? `<span class="font-f1 font-black italic tracking-tight text-white uppercase leading-none ${textSize}">${tagText}</span>` : ''}
+                </div>
+            `;
+        }
+
+        function renderBroadcastLogos() {
+            const navLogo = document.getElementById('nav-yrd-logo');
+            const towerLogo = document.getElementById('tower-yrd-logo');
+            const liveLogo = document.getElementById('live-yrd-logo');
+            const footerLogo = document.getElementById('footer-yrd-logo');
+
+            if (navLogo) navLogo.innerHTML = createSweepingRookEmblem('', 'md');
+            if (towerLogo) towerLogo.innerHTML = createSweepingRookEmblem('YRD TV', 'lg');
+            if (liveLogo) liveLogo.innerHTML = createSweepingRookEmblem('YRD TV', 'sm');
+            if (footerLogo) footerLogo.innerHTML = createSweepingRookEmblem('YRD WC', 'sm');
+        }
+
+        // Load saved state from localStorage first, then sync with Firestore if configured
+        async function initPersistence() {
+            try {
+                const rawLocal = localStorage.getItem(LOCAL_STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+                if (rawLocal) {
+                    const parsed = JSON.parse(rawLocal);
+                    if (parsed && Array.isArray(parsed.roster) && Array.isArray(parsed.rounds)) {
+                        appState = migrateRound1Branding(parsed);
+                        // Remove test Round 2 if present on startup
+                        if (appState.rounds.length > 1) {
+                            appState.rounds = appState.rounds.filter(r => r.roundNumber === 1 || r.id === 'round-1');
+                            appState.liveDraft = createDefaultLiveDraft(appState.rounds.length + 1, appState.roster);
+                            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+                        }
+                        if (!appState.liveDraft) {
+                            appState.liveDraft = createDefaultLiveDraft(appState.rounds.length + 1, appState.roster);
+                        }
+                        if (!appState.rounds.some(r => r.id === selectedRoundId)) {
+                            selectedRoundId = appState.rounds[appState.rounds.length - 1]?.id || 'round-1';
+                        }
+                        renderAll();
+                    }
+                }
+            } catch (e) {
+                console.warn("Local storage load warning:", e);
+            }
+
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            const stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'gp_series', 'yrd_wc_state');
+                            onSnapshot(stateDocRef, (snap) => {
+                                if (snap.exists() && snap.data().payload) {
+                                    try {
+                                        const cloudState = migrateRound1Branding(JSON.parse(snap.data().payload));
+                                        if (cloudState && Array.isArray(cloudState.rounds)) {
+                                            appState = cloudState;
+                                            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+                                            renderAll();
+                                        }
+                                    } catch (parseErr) {
+                                        console.warn("Cloud payload parse warning:", parseErr);
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn("Running in local persistence mode:", err);
+            }
+        }
+
+        // Save state to both localStorage and Firestore
+        async function persistState() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn("Local storage save warning:", e);
+            }
+
+            if (db && currentUser) {
+                try {
+                    const stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'gp_series', 'yrd_wc_state');
+                    await setDoc(stateDocRef, {
+                        payload: JSON.stringify(appState),
+                        updatedAt: new Date().toISOString()
+                    });
+                } catch (e) {
+                    console.warn("Cloud sync save warning:", e);
+                }
+            }
+        }
+
+        // Helper: Sum array of lap numbers cleanly to 1 decimal place
+        function sumLaps(arr) {
+            if (!Array.isArray(arr)) return 0;
+            const total = arr.reduce((acc, val) => {
+                const n = parseFloat(val);
+                return acc + (isNaN(n) ? 0 : n);
+            }, 0);
+            return Math.round(total * 10) / 10;
+        }
+
+        // Toast helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const accent = type === 'purple'
+                ? 'border-purple-500 bg-[#1B132B] text-purple-100'
+                : 'border-emerald-500 bg-[#111E1B] text-emerald-100';
+
+            toast.className = `pointer-events-auto border-l-4 ${accent} px-4 py-3 rounded-lg shadow-2xl text-xs font-extrabold uppercase tracking-wider flex items-center gap-2.5 transition-all duration-300`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // =====================================================================
+        // TRACKER CAM LCD OCR ENGINE (4-ZONE WEBCAM + TESSERACT.JS)
+        // =====================================================================
+        let camStream = null;
+        let snapshotLoaded = false;
+        let ocrWorker = null;
+        let ocrLoopTimer = null;
+        let isOcrBusy = false;
+
+        // Zone 1 = L1 Laps (Top-Left), Zone 2 = L1 Time (Bottom-Left)
+        // Zone 3 = L2 Laps (Top-Right), Zone 4 = L2 Time (Bottom-Right)
+        let latestOcrValues = { 1: null, 2: null, 3: null, 4: null };
+        let sessionBestLapTimes = { 1: null, 2: null };
+
+        const DEFAULT_ROI_STATE = {
+            1: { left: 0.12, top: 0.16, width: 0.32, height: 0.28 },
+            2: { left: 0.12, top: 0.54, width: 0.32, height: 0.28 },
+            3: { left: 0.56, top: 0.16, width: 0.32, height: 0.28 },
+            4: { left: 0.56, top: 0.54, width: 0.32, height: 0.28 }
+        };
+        let roiState = JSON.parse(JSON.stringify(DEFAULT_ROI_STATE));
+
+        window.resetOcrSessionBest = function(laneNum) {
+            sessionBestLapTimes[laneNum] = null;
+            const el = document.getElementById(`ocr-best-${laneNum}`);
+            if (el) el.textContent = '—';
+        };
+
+        window.toggleTrackerCamDrawer = function() {
+            const drawer = document.getElementById('tracker-cam-drawer');
+            const label = document.getElementById('cam-drawer-label');
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                label.textContent = 'Close Tracker Cam';
+                populateTrackerCamSelectors();
+                enumerateVideoDevices();
+            } else {
+                drawer.classList.add('hidden');
+                label.textContent = 'Open Tracker Cam';
+            }
+        };
+
+        function populateTrackerCamSelectors() {
+            const heatSelect = document.getElementById('ocr-target-heat');
+            const insideSelect = document.getElementById('ocr-driver-inside');
+            const outsideSelect = document.getElementById('ocr-driver-outside');
+            if (!heatSelect || !insideSelect || !outsideSelect) return;
+
+            const uniqueHeats = [...new Set(appState.liveDraft.heats.map(h => h.heat))];
+            const prevHeat = heatSelect.value;
+            heatSelect.innerHTML = uniqueHeats.map(hNum =>
+                `<option value="${hNum}">Heat ${hNum} (Inside &amp; Outside)</option>`
+            ).join('');
+            if (prevHeat && uniqueHeats.includes(Number(prevHeat))) {
+                heatSelect.value = prevHeat;
+            }
+
+            const activeDrivers = appState.roster.filter(d => appState.liveDraft.entries[d.id]?.active !== false);
+            const prevIn = insideSelect.value;
+            const prevOut = outsideSelect.value;
+
+            const driverOpts = activeDrivers.map(d =>
+                `<option value="${d.id}">${d.name} (${d.team})</option>`
+            ).join('');
+
+            insideSelect.innerHTML = driverOpts;
+            outsideSelect.innerHTML = driverOpts;
+
+            if (prevIn && activeDrivers.some(d => d.id === prevIn)) {
+                insideSelect.value = prevIn;
+            }
+            if (prevOut && activeDrivers.some(d => d.id === prevOut)) {
+                outsideSelect.value = prevOut;
+            } else if (activeDrivers.length > 1) {
+                outsideSelect.value = activeDrivers[1].id;
+            }
+        }
+
+        async function enumerateVideoDevices() {
+            const select = document.getElementById('cam-device-select');
+            if (!select || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const videoInputs = devices.filter(d => d.kind === 'videoinput');
+                if (videoInputs.length === 0) return;
+
+                const currentVal = select.value;
+                select.innerHTML = videoInputs.map((dev, idx) =>
+                    `<option value="${dev.deviceId}">${dev.label || `Camera ${idx + 1}`}</option>`
+                ).join('');
+                if (currentVal && videoInputs.some(d => d.deviceId === currentVal)) {
+                    select.value = currentVal;
+                }
+            } catch (e) {
+                console.warn('Device enumeration warning:', e);
+            }
+        }
+
+        window.switchCameraDevice = function() {
+            if (camStream) {
+                stopTrackerCamera();
+                startTrackerCamera();
+            }
+        };
+
+        window.toggleTrackerCamera = function() {
+            if (camStream) {
+                stopTrackerCamera();
+            } else {
+                startTrackerCamera();
+            }
+        };
+
+        async function ensureOcrWorker() {
+            const badge = document.getElementById('ocr-engine-badge');
+            if (ocrWorker) return ocrWorker;
+            if (typeof Tesseract === 'undefined') {
+                if (badge) badge.textContent = 'OCR Unavailable';
+                return null;
+            }
+            try {
+                if (badge) {
+                    badge.textContent = 'Loading OCR...';
+                    badge.className = 'px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-[10px] font-extrabold uppercase tracking-wider text-amber-300';
+                }
+                ocrWorker = await Tesseract.createWorker('eng');
+                await ocrWorker.setParameters({
+                    tessedit_char_whitelist: '0123456789.:',
+                    tessedit_pageseg_mode: '7'
+                });
+                if (badge) {
+                    badge.textContent = 'OCR Ready';
+                    badge.className = 'px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300';
+                }
+                return ocrWorker;
+            } catch (err) {
+                console.error('Tesseract init failed:', err);
+                if (badge) badge.textContent = 'OCR Error';
+                return null;
+            }
+        }
+
+        async function startTrackerCamera() {
+            const btn = document.getElementById('btn-start-cam');
+            const video = document.getElementById('tracker-video');
+            const snapImg = document.getElementById('tracker-snapshot-img');
+            const placeholder = document.getElementById('cam-placeholder');
+            const statusMsg = document.getElementById('cam-status-message');
+            const deviceId = document.getElementById('cam-device-select').value;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                const msg = 'Browser blocked live webcam in this preview frame (requires HTTPS or standalone tab). Use Photo / Snap or open index.html directly in Chrome/Edge.';
+                if (statusMsg) statusMsg.innerHTML = `<span class="text-amber-300 font-semibold">${msg}</span>`;
+                showToast(msg, 'purple');
+                return;
+            }
+
+            try {
+                try {
+                    const primaryConstraints = {
+                        video: deviceId
+                            ? { deviceId: { exact: deviceId } }
+                            : { facingMode: 'environment' },
+                        audio: false
+                    };
+                    camStream = await navigator.mediaDevices.getUserMedia(primaryConstraints);
+                } catch (firstErr) {
+                    camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                snapshotLoaded = false;
+                snapImg.classList.add('hidden');
+                video.srcObject = camStream;
+                await video.play();
+
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                [1, 2, 3, 4].forEach(id => document.getElementById(`roi-box-${id}`)?.classList.remove('hidden'));
+                applyRoiDomPositions();
+
+                btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-ping"></span><span>Stop Camera</span>`;
+                btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider bg-f1red hover:bg-red-600 text-white shadow transition flex items-center gap-1.5';
+
+                await enumerateVideoDevices();
+                await ensureOcrWorker();
+
+                if (ocrLoopTimer) clearInterval(ocrLoopTimer);
+                ocrLoopTimer = setInterval(() => {
+                    runTrackerOcrCycle();
+                }, 950);
+
+                showToast('Tracker Cam active — align the 4 boxes over Laps & Lap Times');
+            } catch (err) {
+                console.error('Camera start failed:', err);
+                let friendlyReason = `Camera blocked (${err.name || 'Error'}). `;
+                if (err.name === 'NotAllowedError' || err.name === 'SecurityError') {
+                    friendlyReason += 'This embedded preview iframe may block webcam access—download/open index.html directly in Chrome/Edge, or use Photo / Snap right now.';
+                } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                    friendlyReason += 'No webcam detected on this device.';
+                } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
+                    friendlyReason += 'Your webcam is already in use by another app or browser tab.';
+                } else {
+                    friendlyReason += err.message || 'Check browser permissions.';
+                }
+                if (statusMsg) statusMsg.innerHTML = `<span class="text-amber-300 font-semibold">${friendlyReason}</span>`;
+                showToast(friendlyReason, 'purple');
+            }
+        }
+
+        window.handleTrackerPhotoUpload = async function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (camStream) stopTrackerCamera();
+
+            const snapImg = document.getElementById('tracker-snapshot-img');
+            const video = document.getElementById('tracker-video');
+            const placeholder = document.getElementById('cam-placeholder');
+
+            const url = URL.createObjectURL(file);
+            snapImg.onload = async () => {
+                snapshotLoaded = true;
+                video.classList.add('hidden');
+                placeholder.classList.add('hidden');
+                snapImg.classList.remove('hidden');
+                [1, 2, 3, 4].forEach(id => document.getElementById(`roi-box-${id}`)?.classList.remove('hidden'));
+                applyRoiDomPositions();
+                await ensureOcrWorker();
+                runTrackerOcrCycle();
+                showToast('Tracker snapshot loaded — align the 4 boxes over Laps & Times');
+            };
+            snapImg.src = url;
+        };
+
+        function stopTrackerCamera() {
+            if (ocrLoopTimer) {
+                clearInterval(ocrLoopTimer);
+                ocrLoopTimer = null;
+            }
+            if (camStream) {
+                camStream.getTracks().forEach(t => t.stop());
+                camStream = null;
+            }
+            snapshotLoaded = false;
+            const video = document.getElementById('tracker-video');
+            const snapImg = document.getElementById('tracker-snapshot-img');
+            video.srcObject = null;
+            video.classList.add('hidden');
+            snapImg.classList.add('hidden');
+            document.getElementById('cam-placeholder').classList.remove('hidden');
+            [1, 2, 3, 4].forEach(id => document.getElementById(`roi-box-${id}`)?.classList.add('hidden'));
+
+            const btn = document.getElementById('btn-start-cam');
+            btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-white"></span><span>Enable Camera</span>`;
+            btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow transition flex items-center gap-1.5';
+
+            const badge = document.getElementById('ocr-engine-badge');
+            badge.textContent = 'Standby';
+            badge.className = 'px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-extrabold uppercase tracking-wider text-slate-400';
+        }
+
+        window.resetRoiBoxes = function() {
+            roiState = JSON.parse(JSON.stringify(DEFAULT_ROI_STATE));
+            applyRoiDomPositions();
+        };
+
+        function applyRoiDomPositions() {
+            [1, 2, 3, 4].forEach(idx => {
+                const el = document.getElementById(`roi-box-${idx}`);
+                const r = roiState[idx];
+                if (!el || !r) return;
+                el.style.left = `${(r.left * 100).toFixed(2)}%`;
+                el.style.top = `${(r.top * 100).toFixed(2)}%`;
+                el.style.width = `${(r.width * 100).toFixed(2)}%`;
+                el.style.height = `${(r.height * 100).toFixed(2)}%`;
+            });
+        }
+
+        // Enable pointer drag & resize on ROI boxes
+        function initRoiDragHandlers() {
+            const stage = document.getElementById('cam-stage');
+            if (!stage) return;
+
+            let dragInfo = null;
+
+            stage.addEventListener('pointerdown', (e) => {
+                const resizeTarget = e.target.closest('[data-resize]');
+                const boxTarget = e.target.closest('[data-roi]');
+                if (!boxTarget) return;
+
+                const roiIdx = Number(boxTarget.dataset.roi);
+                const rect = stage.getBoundingClientRect();
+                dragInfo = {
+                    roiIdx,
+                    mode: resizeTarget ? 'resize' : 'move',
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    stageW: rect.width,
+                    stageH: rect.height,
+                    orig: { ...roiState[roiIdx] }
+                };
+                boxTarget.setPointerCapture(e.pointerId);
+            });
+
+            stage.addEventListener('pointermove', (e) => {
+                if (!dragInfo) return;
+                const dx = (e.clientX - dragInfo.startX) / dragInfo.stageW;
+                const dy = (e.clientY - dragInfo.startY) / dragInfo.stageH;
+                const r = roiState[dragInfo.roiIdx];
+
+                if (dragInfo.mode === 'move') {
+                    r.left = Math.max(0, Math.min(1 - r.width, dragInfo.orig.left + dx));
+                    r.top = Math.max(0, Math.min(1 - r.height, dragInfo.orig.top + dy));
+                } else {
+                    r.width = Math.max(0.08, Math.min(1 - r.left, dragInfo.orig.width + dx));
+                    r.height = Math.max(0.08, Math.min(1 - r.top, dragInfo.orig.height + dy));
+                }
+                applyRoiDomPositions();
+            });
+
+            stage.addEventListener('pointerup', () => {
+                dragInfo = null;
+            });
+        }
+
+        function renderPreprocessedCrop(sourceEl, srcW, srcH, roi, canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || !sourceEl || !srcW || !srcH) return null;
+
+            const sx = Math.floor(roi.left * srcW);
+            const sy = Math.floor(roi.top * srcH);
+            const sw = Math.max(10, Math.floor(roi.width * srcW));
+            const sh = Math.max(10, Math.floor(roi.height * srcH));
+
+            // Add white border padding and higher resolution so small decimal dots & 7-segment digits read cleanly
+            const pad = 16;
+            canvas.width = 240;
+            canvas.height = 92;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const innerW = canvas.width - pad * 2;
+            const innerH = canvas.height - pad * 2;
+            ctx.drawImage(sourceEl, sx, sy, sw, sh, pad, pad, innerW, innerH);
+
+            const threshold = Number(document.getElementById('ocr-threshold-slider')?.value || 115);
+            const imgData = ctx.getImageData(pad, pad, innerW, innerH);
+            const data = imgData.data;
+
+            // Grayscale + dilation-friendly thresholding to thicken thin 7-segment strokes and decimal dots
+            const gray = new Float32Array(innerW * innerH);
+            for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+                gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            }
+
+            for (let y = 0; y < innerH; y++) {
+                for (let x = 0; x < innerW; x++) {
+                    const idx = y * innerW + x;
+                    // Minimum luminance in 3x3 neighborhood thickens slender LCD segments & decimal dots
+                    let minLum = gray[idx];
+                    for (let dy = -1; dy <= 1; dy++) {
+                        const ny = y + dy;
+                        if (ny < 0 || ny >= innerH) continue;
+                        for (let dx = -1; dx <= 1; dx++) {
+                            const nx = x + dx;
+                            if (nx < 0 || nx >= innerW) continue;
+                            const nLum = gray[ny * innerW + nx];
+                            if (nLum < minLum) minLum = nLum;
+                        }
+                    }
+                    const val = minLum < threshold ? 0 : 255;
+                    const outIdx = idx * 4;
+                    data[outIdx] = val;
+                    data[outIdx + 1] = val;
+                    data[outIdx + 2] = val;
+                    data[outIdx + 3] = 255;
+                }
+            }
+            ctx.putImageData(imgData, pad, pad);
+            return canvas;
+        }
+
+        function parseLcdDigits(rawText, decimals = 1, isLapTime = false) {
+            if (!rawText) return null;
+
+            if (isLapTime) {
+                // Keep only digits, colons, dots, and spaces so we preserve leading digits like "6:14" -> "6.14"
+                const compact = rawText.replace(/\s+/g, '');
+
+                // 1. Explicit separator match (e.g., "6:14", "6.14", "12:08", "12.08")
+                const sepMatch = compact.match(/(\d{1,2})[:.](\d{2})/);
+                if (sepMatch) {
+                    const sec = parseInt(sepMatch[1], 10);
+                    const hundredths = parseInt(sepMatch[2], 10);
+                    const combined = sec + hundredths / 100;
+                    if (combined >= 2.0 && combined <= 60.0) {
+                        return Math.round(combined * 100) / 100;
+                    }
+                }
+
+                // 2. Fallback when colon/dot was missed by OCR (e.g., "614" -> 6.14, "1045" -> 10.45)
+                const digitsOnly = compact.replace(/[^0-9]/g, '');
+                if (digitsOnly.length === 3) {
+                    const combined = parseInt(digitsOnly[0], 10) + parseInt(digitsOnly.slice(1), 10) / 100;
+                    if (combined >= 2.0 && combined <= 9.99) {
+                        return Math.round(combined * 100) / 100;
+                    }
+                } else if (digitsOnly.length === 4) {
+                    const combined = parseInt(digitsOnly.slice(0, 2), 10) + parseInt(digitsOnly.slice(2), 10) / 100;
+                    if (combined >= 2.0 && combined <= 60.0) {
+                        return Math.round(combined * 100) / 100;
+                    }
+                }
+                return null;
+            }
+
+            // Lap count parsing (Top boxes)
+            const cleaned = rawText.replace(/:/g, '.').replace(/[^0-9.]/g, '');
+            if (!cleaned) return null;
+            const num = parseFloat(cleaned);
+            if (isNaN(num) || num <= 0 || num > 999) return null;
+            const factor = Math.pow(10, decimals);
+            return Math.round(num * factor) / factor;
+        }
+
+        function recordCandidateFastestLap(laneNum, driverId, lapTime) {
+            if (!driverId || lapTime === null || lapTime <= 0.5 || lapTime > 120) return false;
+
+            const currentDriverEntry = appState.liveDraft.entries[driverId];
+            if (!currentDriverEntry) return false;
+
+            // Update session best display for this lane
+            if (sessionBestLapTimes[laneNum] === null || lapTime < sessionBestLapTimes[laneNum]) {
+                sessionBestLapTimes[laneNum] = lapTime;
+                const bestBadge = document.getElementById(`ocr-best-${laneNum}`);
+                if (bestBadge) bestBadge.textContent = `${lapTime.toFixed(2)}s`;
+            }
+
+            // Overwrite driver's live fastest lap if this lap is strictly faster (or none recorded yet)
+            const existingFL = currentDriverEntry.fastestLap;
+            if (existingFL === null || existingFL === undefined || lapTime < existingFL) {
+                currentDriverEntry.fastestLap = lapTime;
+                return true;
+            }
+            return false;
+        }
+
+        async function runTrackerOcrCycle() {
+            if ((!camStream && !snapshotLoaded) || isOcrBusy) return;
+            const video = document.getElementById('tracker-video');
+            const snapImg = document.getElementById('tracker-snapshot-img');
+
+            let sourceEl = null;
+            let srcW = 0;
+            let srcH = 0;
+
+            if (camStream && video && video.readyState >= 2) {
+                sourceEl = video;
+                srcW = video.videoWidth;
+                srcH = video.videoHeight;
+            } else if (snapshotLoaded && snapImg && snapImg.naturalWidth > 0) {
+                sourceEl = snapImg;
+                srcW = snapImg.naturalWidth;
+                srcH = snapImg.naturalHeight;
+            }
+
+            if (!sourceEl) return;
+
+            isOcrBusy = true;
+            try {
+                const worker = await ensureOcrWorker();
+                if (!worker) return;
+
+                // Zone 1: Lane 1 Laps (Top-Left)
+                const c1 = renderPreprocessedCrop(sourceEl, srcW, srcH, roiState[1], 'ocr-preview-1');
+                if (c1) {
+                    const res1 = await worker.recognize(c1);
+                    const raw1 = (res1.data.text || '').trim();
+                    const rawEl1 = document.getElementById('ocr-raw-1');
+                    if (rawEl1) rawEl1.textContent = raw1 || '—';
+                    const val1 = parseLcdDigits(raw1, 1, false);
+                    if (val1 !== null) {
+                        latestOcrValues[1] = val1;
+                        document.getElementById('ocr-read-1').textContent = val1;
+                    }
+                }
+
+                // Zone 2: Lane 1 Last Lap Time (Bottom-Left)
+                const c2 = renderPreprocessedCrop(sourceEl, srcW, srcH, roiState[2], 'ocr-preview-2');
+                if (c2) {
+                    const res2 = await worker.recognize(c2);
+                    const raw2 = (res2.data.text || '').trim();
+                    const rawEl2 = document.getElementById('ocr-raw-2');
+                    if (rawEl2) rawEl2.textContent = raw2 || '—';
+                    const time1 = parseLcdDigits(raw2, 2, true);
+                    if (time1 !== null) {
+                        latestOcrValues[2] = time1;
+                        document.getElementById('ocr-time-1').textContent = `${time1.toFixed(2)}s`;
+                    }
+                }
+
+                // Zone 3: Lane 2 Laps (Top-Right)
+                const c3 = renderPreprocessedCrop(sourceEl, srcW, srcH, roiState[3], 'ocr-preview-3');
+                if (c3) {
+                    const res3 = await worker.recognize(c3);
+                    const raw3 = (res3.data.text || '').trim();
+                    const rawEl3 = document.getElementById('ocr-raw-3');
+                    if (rawEl3) rawEl3.textContent = raw3 || '—';
+                    const val3 = parseLcdDigits(raw3, 1, false);
+                    if (val3 !== null) {
+                        latestOcrValues[3] = val3;
+                        document.getElementById('ocr-read-3').textContent = val3;
+                    }
+                }
+
+                // Zone 4: Lane 2 Last Lap Time (Bottom-Right)
+                const c4 = renderPreprocessedCrop(sourceEl, srcW, srcH, roiState[4], 'ocr-preview-4');
+                if (c4) {
+                    const res4 = await worker.recognize(c4);
+                    const raw4 = (res4.data.text || '').trim();
+                    const rawEl4 = document.getElementById('ocr-raw-4');
+                    if (rawEl4) rawEl4.textContent = raw4 || '—';
+                    const time2 = parseLcdDigits(raw4, 2, true);
+                    if (time2 !== null) {
+                        latestOcrValues[4] = time2;
+                        document.getElementById('ocr-time-2').textContent = `${time2.toFixed(2)}s`;
+                    }
+                }
+
+                if (document.getElementById('ocr-auto-relay-toggle')?.checked) {
+                    applyOcrReadingsToHeat(true);
+                }
+            } catch (e) {
+                console.warn('OCR cycle warning:', e);
+            } finally {
+                isOcrBusy = false;
+            }
+        }
+
+        window.scanTrackerOnce = function() {
+            if (!camStream && !snapshotLoaded) {
+                showToast('Enable Camera or load a Photo / Snap first', 'purple');
+                return;
+            }
+            runTrackerOcrCycle();
+        };
+
+        window.applyOcrReadingsToHeat = function(silent = false) {
+            const heatNum = Number(document.getElementById('ocr-target-heat').value);
+            const insideDriverId = document.getElementById('ocr-driver-inside').value;
+            const outsideDriverId = document.getElementById('ocr-driver-outside').value;
+
+            const insideRowIdx = appState.liveDraft.heats.findIndex(h => h.heat === heatNum && h.lane === 'Inside');
+            const outsideRowIdx = appState.liveDraft.heats.findIndex(h => h.heat === heatNum && h.lane === 'Outside');
+
+            let updatedCount = 0;
+            let newFastestPosted = false;
+
+            // Relay Lane 1 (Inside) Laps + Fastest Lap Time
+            if (insideDriverId && appState.liveDraft.entries[insideDriverId]) {
+                if (insideRowIdx !== -1 && latestOcrValues[1] !== null) {
+                    appState.liveDraft.entries[insideDriverId].heatLaps[insideRowIdx] = latestOcrValues[1];
+                    updatedCount++;
+                }
+                if (latestOcrValues[2] !== null) {
+                    const beatFL = recordCandidateFastestLap(1, insideDriverId, latestOcrValues[2]);
+                    if (beatFL) {
+                        newFastestPosted = true;
+                        updatedCount++;
+                    }
+                }
+            }
+
+            // Relay Lane 2 (Outside) Laps + Fastest Lap Time
+            if (outsideDriverId && appState.liveDraft.entries[outsideDriverId]) {
+                if (outsideRowIdx !== -1 && latestOcrValues[3] !== null) {
+                    appState.liveDraft.entries[outsideDriverId].heatLaps[outsideRowIdx] = latestOcrValues[3];
+                    updatedCount++;
+                }
+                if (latestOcrValues[4] !== null) {
+                    const beatFL = recordCandidateFastestLap(2, outsideDriverId, latestOcrValues[4]);
+                    if (beatFL) {
+                        newFastestPosted = true;
+                        updatedCount++;
+                    }
+                }
+            }
+
+            if (updatedCount > 0) {
+                renderLiveEntryTable();
+                renderLivePreviewTower();
+                persistState();
+                if (newFastestPosted) {
+                    showToast('New Personal Fastest Lap Recorded from Tracker Cam!', 'purple');
+                } else if (!silent) {
+                    showToast(`Relayed Heat ${heatNum} laps & lap times from Tracker Cam`);
+                }
+            } else if (!silent) {
+                showToast('No valid LCD numbers detected yet — adjust boxes or threshold', 'purple');
+            }
+        };
+
+        // =====================================================================
+        // VIEW SWITCHING & CLEAN MODE
+        // =====================================================================
+        window.switchView = function(viewName) {
+            currentView = viewName;
+            ['standings', 'live', 'roster'].forEach(v => {
+                const sec = document.getElementById(`view-${v}`);
+                const tab = document.getElementById(`tab-${v}`);
+                if (!sec || !tab) return;
+                if (v === viewName) {
+                    sec.classList.remove('hidden');
+                    tab.className = 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider transition flex items-center gap-1.5 bg-white text-[#0B0D12] shadow';
+                } else {
+                    sec.classList.add('hidden');
+                    tab.className = 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-white/5';
+                }
+            });
+            renderAll();
+        };
+
+        window.toggleCleanMode = function() {
+            document.body.classList.toggle('clean-mode');
+        };
+
+        window.toggleGapMode = function() {
+            gapMode = gapMode === 'leader' ? 'interval' : 'leader';
+            const lbl = document.getElementById('gap-mode-label');
+            if (lbl) lbl.textContent = gapMode === 'leader' ? 'Gap: Leader' : 'Gap: Interval';
+            renderStandingsView();
+        };
+
+        window.selectRound = function(roundId) {
+            selectedRoundId = roundId;
+            renderStandingsView();
+        };
+
+        window.deleteSelectedRound = function() {
+            if (selectedRoundId === 'season' || selectedRoundId === 'round-1') return;
+            const target = appState.rounds.find(r => r.id === selectedRoundId);
+            if (!target) return;
+
+            appState.rounds = appState.rounds.filter(r => r.id !== selectedRoundId);
+            selectedRoundId = appState.rounds[appState.rounds.length - 1]?.id || 'round-1';
+            appState.liveDraft = createDefaultLiveDraft(appState.rounds.length + 1, appState.roster);
+            persistState();
+            renderAll();
+            showToast(`Removed ${target.name}`, 'purple');
+        };
+
+        function computeStandingsForSelection() {
+            if (selectedRoundId === 'season') {
+                const driverMap = {};
+                appState.roster.forEach(d => {
+                    driverMap[d.id] = {
+                        id: d.id,
+                        name: d.name,
+                        team: d.team,
+                        color: d.color,
+                        totalLaps: 0,
+                        fastestLap: null,
+                        flCount: 0,
+                        participated: false
+                    };
+                });
+
+                appState.rounds.forEach(r => {
+                    // Determine fastest lap holder(s) for this individual round
+                    let roundBestFL = null;
+                    Object.values(r.results || {}).forEach(res => {
+                        if (res && res.fastestLap !== null && res.fastestLap > 0) {
+                            if (roundBestFL === null || res.fastestLap < roundBestFL) {
+                                roundBestFL = res.fastestLap;
+                            }
+                        }
+                    });
+
+                    Object.entries(r.results || {}).forEach(([dId, res]) => {
+                        const rosterDriver = appState.roster.find(d => d.id === dId);
+                        if (!driverMap[dId]) {
+                            driverMap[dId] = {
+                                id: dId,
+                                name: rosterDriver ? rosterDriver.name : dId,
+                                team: res.team || 'Independent',
+                                color: res.color || '#94A3B8',
+                                totalLaps: 0,
+                                fastestLap: null,
+                                flCount: 0,
+                                participated: false
+                            };
+                        }
+                        const laps = sumLaps(res.heatLaps);
+                        if (res.status === 'FINISHED' || laps > 0) {
+                            driverMap[dId].participated = true;
+                            driverMap[dId].totalLaps = Math.round((driverMap[dId].totalLaps + laps) * 10) / 10;
+                            if (res.fastestLap && (driverMap[dId].fastestLap === null || res.fastestLap < driverMap[dId].fastestLap)) {
+                                driverMap[dId].fastestLap = res.fastestLap;
+                            }
+                            if (roundBestFL !== null && res.fastestLap === roundBestFL) {
+                                driverMap[dId].flCount += 1;
+                            }
+                        }
+                    });
+                });
+
+                const allDrivers = Object.values(driverMap);
+                const finished = allDrivers
+                    .filter(d => d.participated)
+                    .sort((a, b) => b.totalLaps - a.totalLaps || b.flCount - a.flCount || (a.fastestLap ?? 999) - (b.fastestLap ?? 999));
+                const pending = allDrivers.filter(d => !d.participated);
+
+                return {
+                    isSeason: true,
+                    title: 'All-Time Season Championship',
+                    subtitle: `${appState.rounds.length} Grand Prix Completed`,
+                    meta: 'Cumulative Total Laps, Fastest Lap Awards & Season Best Lap',
+                    finished,
+                    pending,
+                    roundObj: null
+                };
+            }
+
+            const round = appState.rounds.find(r => r.id === selectedRoundId) || appState.rounds[0];
+            const finished = [];
+            const pending = [];
+
+            appState.roster.forEach(d => {
+                const res = round?.results?.[d.id];
+                const laps = res ? sumLaps(res.heatLaps) : 0;
+                const entry = {
+                    id: d.id,
+                    name: d.name,
+                    team: res?.team || d.team,
+                    color: res?.color || d.color,
+                    totalLaps: laps,
+                    fastestLap: res?.fastestLap ?? null,
+                    flCount: 0,
+                    heatLaps: res?.heatLaps || []
+                };
+
+                if (res && (res.status === 'FINISHED' || laps > 0)) {
+                    finished.push(entry);
+                } else {
+                    pending.push(entry);
+                }
+            });
+
+            finished.sort((a, b) => b.totalLaps - a.totalLaps || (a.fastestLap ?? 999) - (b.fastestLap ?? 999));
+
+            return {
+                isSeason: false,
+                title: round ? round.name : 'Grand Prix Classification',
+                subtitle: round ? `${round.date} • Official Timing Tower` : 'Official Timing Tower',
+                meta: `${round?.heats?.length || 8} Heat Slots • Ordered by Total Laps Completed`,
+                finished,
+                pending,
+                roundObj: round
+            };
+        }
+
+        function renderStandingsView() {
+            const pillsContainer = document.getElementById('round-selector-pills');
+            if (pillsContainer) {
+                const roundPills = appState.rounds.map(r => {
+                    const active = selectedRoundId === r.id;
+                    return `<button onclick="selectRound('${r.id}')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider whitespace-nowrap transition ${active ? 'bg-white text-[#0B0D12] shadow' : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'}">${r.name}</button>`;
+                }).join('');
+
+                const seasonActive = selectedRoundId === 'season';
+                const seasonPill = `<button onclick="selectRound('season')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider whitespace-nowrap transition ${seasonActive ? 'bg-f1purple text-white shadow' : 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30'}">Season Standings</button>`;
+
+                pillsContainer.innerHTML = roundPills + seasonPill;
+            }
+
+            const data = computeStandingsForSelection();
+            document.getElementById('broadcast-title').textContent = data.title;
+            document.getElementById('broadcast-subtitle').textContent = data.subtitle;
+            document.getElementById('broadcast-meta').textContent = data.meta;
+
+            const flColHeader = document.getElementById('col-header-fl');
+            if (flColHeader) {
+                if (data.isSeason) {
+                    flColHeader.innerHTML = `
+                        <div class="grid grid-cols-[3.5rem_4.25rem_4.75rem] items-center justify-end gap-2">
+                            <span class="text-center">Awards</span>
+                            <span class="text-right">Best Lap</span>
+                            <span class="text-center">Status</span>
+                        </div>
+                    `;
+                } else {
+                    flColHeader.textContent = 'Fastest Lap';
+                }
+            }
+
+            const heatBtn = document.getElementById('btn-heat-breakdown');
+            if (heatBtn) {
+                heatBtn.style.display = data.roundObj ? 'flex' : 'none';
+            }
+
+            const deleteBtn = document.getElementById('btn-delete-round');
+            if (deleteBtn) {
+                const canDelete = !data.isSeason && data.roundObj && data.roundObj.id !== 'round-1';
+                deleteBtn.classList.toggle('hidden', !canDelete);
+            }
+
+            // Find fastest lap holder(s)
+            let bestFL = null;
+            let bestFLDrivers = [];
+            data.finished.forEach(d => {
+                if (d.fastestLap !== null && d.fastestLap > 0) {
+                    if (bestFL === null || d.fastestLap < bestFL) {
+                        bestFL = d.fastestLap;
+                        bestFLDrivers = [d];
+                    } else if (d.fastestLap === bestFL) {
+                        bestFLDrivers.push(d);
+                    }
+                }
+            });
+
+            const flCalloutLabel = document.getElementById('fl-callout-label');
+            if (flCalloutLabel) {
+                flCalloutLabel.textContent = data.isSeason ? 'Season Overall Fastest Lap' : 'Fastest Lap Award';
+            }
+
+            const flCallout = document.getElementById('fl-callout-value');
+            if (flCallout) {
+                if (bestFL !== null && bestFLDrivers.length > 0) {
+                    const names = bestFLDrivers.map(d => d.name).join(' & ');
+                    flCallout.innerHTML = `
+                        <span class="text-base sm:text-lg font-black uppercase italic text-white pr-1">${names}</span>
+                        <span class="px-2 py-0.5 rounded bg-f1purple text-white font-mono font-black text-xs sm:text-sm">${bestFL.toFixed(2)}s</span>
+                    `;
+                } else {
+                    flCallout.innerHTML = `<span class="text-sm font-bold text-slate-400">No Lap Times Recorded</span>`;
+                }
+            }
+
+            const rowsContainer = document.getElementById('standings-rows');
+            const leaderLaps = data.finished.length > 0 ? data.finished[0].totalLaps : 0;
+
+            rowsContainer.innerHTML = data.finished.map((driver, idx) => {
+                const pos = idx + 1;
+                const isFLHolder = bestFL !== null && driver.fastestLap === bestFL;
+                const diffLaps = idx === 0
+                    ? 'LEADER'
+                    : gapMode === 'leader'
+                        ? `-${(leaderLaps - driver.totalLaps).toFixed(1)}`
+                        : `-${(data.finished[idx - 1].totalLaps - driver.totalLaps).toFixed(1)}`;
+
+                const posBadgeStyle = pos === 1
+                    ? 'bg-white text-[#0B0D12]'
+                    : pos === 2
+                        ? 'bg-slate-200 text-[#0B0D12]'
+                        : pos === 3
+                            ? 'bg-amber-500/90 text-[#0B0D12]'
+                            : 'bg-white/10 text-white';
+
+                const seasonFlCounterSlot = data.isSeason
+                    ? (driver.flCount > 0
+                        ? `<span class="inline-flex items-center justify-center w-full py-0.5 rounded bg-purple-500/20 border border-purple-400/40 text-purple-200 font-mono text-[10px] sm:text-xs font-black tabular-nums" title="Fastest Lap Awards Won">${driver.flCount}× FL</span>`
+                        : `<span class="text-center font-mono text-xs text-slate-600 tabular-nums">0× FL</span>`)
+                    : '';
+
+                const desktopFlColumnContent = data.isSeason
+                    ? `
+                        <div class="grid grid-cols-[3.5rem_4.25rem_4.75rem] items-center justify-end gap-2 w-full">
+                            ${seasonFlCounterSlot}
+                            <div class="text-right">
+                                ${driver.fastestLap !== null
+                                    ? `<span class="font-mono font-extrabold text-sm sm:text-base ${isFLHolder ? 'text-purple-300' : 'text-slate-300'} tabular-nums">${driver.fastestLap.toFixed(2)}s</span>`
+                                    : `<span class="text-xs font-mono text-slate-500">—</span>`}
+                            </div>
+                            <div class="flex justify-center">
+                                ${isFLHolder ? `
+                                    <span class="inline-flex items-center justify-center gap-1 w-full py-0.5 rounded bg-f1purple text-white text-[10px] font-black uppercase tracking-wider shadow shadow-purple-950">
+                                        <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="13" r="8" />
+                                            <path stroke-linecap="round" d="M12 9v4l2.5 2.5" />
+                                        </svg>
+                                        Best
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `
+                    : `
+                        <div class="flex items-center justify-end gap-2">
+                            ${driver.fastestLap !== null ? `
+                                <span class="font-mono font-extrabold text-sm sm:text-base ${isFLHolder ? 'text-purple-300' : 'text-slate-300'} tabular-nums">${driver.fastestLap.toFixed(2)}s</span>
+                                ${isFLHolder ? `
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-f1purple text-white text-[10px] font-black uppercase tracking-wider shadow shadow-purple-950 shrink-0">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="13" r="8" />
+                                            <path stroke-linecap="round" d="M12 9v4l2.5 2.5" />
+                                        </svg>
+                                        Fastest
+                                    </span>
+                                ` : ''}
+                            ` : `<span class="text-xs font-mono text-slate-500">—</span>`}
+                        </div>
+                    `;
+
+                return `
+                    <div class="grid grid-cols-12 items-center px-4 sm:px-7 py-3.5 transition ${isFLHolder ? 'bg-purple-950/20 hover:bg-purple-950/30' : 'hover:bg-white/[0.03]'}">
+                        <div class="col-span-2 sm:col-span-1 flex justify-center">
+                            <span class="w-8 h-8 rounded-lg ${posBadgeStyle} font-mono font-black text-sm flex items-center justify-center shadow">${pos}</span>
+                        </div>
+                        <div class="col-span-5 sm:col-span-4 pl-2 flex items-center gap-3 min-w-0 pr-2">
+                            <span class="w-1.5 h-9 rounded-full shrink-0" style="background-color: ${driver.color}"></span>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="font-black uppercase italic text-base sm:text-xl text-white pr-1.5 leading-tight">${driver.name}</span>
+                                    ${data.isSeason && driver.flCount > 0 ? `<span class="sm:hidden inline-flex items-center px-1.5 py-0.5 rounded bg-purple-500/25 border border-purple-400/40 text-purple-200 font-mono text-[10px] font-black">${driver.flCount}× FL</span>` : ''}
+                                    ${!data.isSeason && isFLHolder ? `<span class="sm:hidden inline-flex items-center px-1.5 py-0.5 rounded bg-f1purple text-white font-mono text-[10px] font-black">${driver.fastestLap.toFixed(2)}s</span>` : ''}
+                                </div>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: ${driver.color}">${driver.team}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-3 sm:col-span-2 text-right font-mono font-black text-lg sm:text-2xl text-white tabular-nums">
+                            ${driver.totalLaps.toFixed(1)}
+                        </div>
+                        <div class="col-span-2 sm:col-span-2 text-right font-mono font-bold text-xs sm:text-sm ${idx === 0 ? 'text-emerald-400 font-black' : 'text-slate-400'} tabular-nums">
+                            ${diffLaps}
+                        </div>
+                        <div class="hidden sm:flex sm:col-span-3 items-center justify-end pl-2">
+                            ${desktopFlColumnContent}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Yet to Race Section
+            const ytrSection = document.getElementById('yet-to-race-section');
+            const ytrList = document.getElementById('yet-to-race-list');
+            if (data.pending.length > 0) {
+                ytrSection.classList.remove('hidden');
+                ytrList.innerHTML = data.pending.map(d => `
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-extrabold uppercase text-slate-300">
+                        <span class="w-2 h-2 rounded-full" style="background-color: ${d.color}"></span>
+                        <span>${d.name}</span>
+                        <span class="text-[10px] text-slate-500 font-mono">0.0 LAPS</span>
+                    </span>
+                `).join('');
+            } else {
+                ytrSection.classList.add('hidden');
+            }
+
+            // Broadcast Ticker
+            const ticker = document.getElementById('broadcast-ticker-content');
+            if (ticker && data.finished.length > 0) {
+                const leader = data.finished[0];
+                const flText = bestFL !== null ? `FASTEST LAP: ${bestFLDrivers.map(d => d.name.toUpperCase()).join(' & ')} (${bestFL.toFixed(2)}S)` : '';
+                const ytrText = data.pending.length > 0 ? `YET TO RACE: ${data.pending.map(d => d.name.toUpperCase()).join(', ')}` : '';
+                const tickerItem = `THE Y ROOK DDU WORLD CHAMPIONSHIP  •  ${data.title.toUpperCase()}  •  LEADER: ${leader.name.toUpperCase()} (${leader.totalLaps.toFixed(1)} LAPS)  •  ${flText}  •  ${ytrText}  •  `;
+                ticker.textContent = tickerItem + tickerItem;
+            }
+        }
+
+        // =====================================================================
+        // HEAT SPLITS MODAL
+        // =====================================================================
+        window.openHeatModal = function() {
+            const round = appState.rounds.find(r => r.id === selectedRoundId) || appState.rounds[0];
+            if (!round) return;
+
+            document.getElementById('heat-modal-title').textContent = `${round.name} — Heat Splits`;
+            const activeDrivers = appState.roster.filter(d => {
+                const res = round.results?.[d.id];
+                return res && (res.status === 'FINISHED' || sumLaps(res.heatLaps) > 0);
+            });
+
+            const headerCols = activeDrivers.map(d =>
+                `<th class="px-3 py-2.5 text-right font-black uppercase text-xs text-white border-b border-white/10">${d.name}</th>`
+            ).join('');
+
+            const bodyRows = round.heats.map((h, hIdx) => {
+                const cells = activeDrivers.map(d => {
+                    const val = round.results[d.id]?.heatLaps?.[hIdx];
+                    return `<td class="px-3 py-2 text-right font-mono text-xs text-slate-300 tabular-nums">${val !== null && val !== undefined ? Number(val).toFixed(1) : '—'}</td>`;
+                }).join('');
+                return `
+                    <tr class="border-b border-white/5 hover:bg-white/[0.03]">
+                        <td class="px-3 py-2 font-mono font-bold text-xs text-slate-400">Heat ${h.heat}</td>
+                        <td class="px-3 py-2 text-xs font-extrabold uppercase ${h.lane === 'Inside' ? 'text-sky-400' : 'text-amber-400'}">${h.lane}</td>
+                        ${cells}
+                    </tr>
+                `;
+            }).join('');
+
+            const totalCells = activeDrivers.map(d => {
+                const total = sumLaps(round.results[d.id]?.heatLaps);
+                return `<td class="px-3 py-2.5 text-right font-mono font-black text-sm text-white tabular-nums">${total.toFixed(1)}</td>`;
+            }).join('');
+
+            document.getElementById('heat-modal-body').innerHTML = `
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#0E1118]">
+                            <th class="px-3 py-2.5 text-xs font-extrabold uppercase text-slate-400 border-b border-white/10">Heat</th>
+                            <th class="px-3 py-2.5 text-xs font-extrabold uppercase text-slate-400 border-b border-white/10">Lane</th>
+                            ${headerCols}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bodyRows}
+                        <tr class="bg-[#161B26] border-t-2 border-white/15">
+                            <td colspan="2" class="px-3 py-2.5 text-xs font-black uppercase text-f1red">Total Laps</td>
+                            ${totalCells}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            const modal = document.getElementById('heat-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeHeatModal = function() {
+            const modal = document.getElementById('heat-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // =====================================================================
+        // LIVE GP DATA ENTRY & REAL-TIME TIMING TOWER
+        // =====================================================================
+        function ensureLiveDraftEntries() {
+            appState.roster.forEach(d => {
+                if (!appState.liveDraft.entries[d.id]) {
+                    appState.liveDraft.entries[d.id] = {
+                        active: true,
+                        heatLaps: Array(appState.liveDraft.heats.length).fill(null),
+                        fastestLap: null
+                    };
+                } else {
+                    while (appState.liveDraft.entries[d.id].heatLaps.length < appState.liveDraft.heats.length) {
+                        appState.liveDraft.entries[d.id].heatLaps.push(null);
+                    }
+                }
+            });
+        }
+
+        function renderLiveView() {
+            ensureLiveDraftEntries();
+            const nameInput = document.getElementById('live-gp-name');
+            const dateInput = document.getElementById('live-gp-date');
+            if (nameInput) nameInput.value = appState.liveDraft.name;
+            if (dateInput) dateInput.value = appState.liveDraft.date;
+
+            const togglesContainer = document.getElementById('live-driver-toggles');
+            if (togglesContainer) {
+                togglesContainer.innerHTML = appState.roster.map(d => {
+                    const isActive = appState.liveDraft.entries[d.id]?.active !== false;
+                    return `
+                        <button onclick="toggleLiveDriverActive('${d.id}')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider border transition flex items-center gap-2 ${isActive ? 'bg-white/10 border-white/25 text-white' : 'bg-white/[0.02] border-white/10 text-slate-500 line-through'}">
+                            <span class="w-2 h-2 rounded-full" style="background-color: ${d.color}"></span>
+                            <span>${d.name}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            populateTrackerCamSelectors();
+            renderLiveEntryTable();
+            renderLivePreviewTower();
+        }
+
+        window.handleLiveMetaChange = function() {
+            appState.liveDraft.name = document.getElementById('live-gp-name').value;
+            appState.liveDraft.date = document.getElementById('live-gp-date').value;
+            renderLivePreviewTower();
+            persistState();
+        };
+
+        window.toggleLiveDriverActive = function(driverId) {
+            const entry = appState.liveDraft.entries[driverId];
+            if (!entry) return;
+            entry.active = entry.active === false ? true : false;
+            renderLiveView();
+            persistState();
+        };
+
+        window.addHeatRow = function() {
+            const nextHeatNum = appState.liveDraft.heats.length > 0
+                ? Math.max(...appState.liveDraft.heats.map(h => h.heat)) + 1
+                : 1;
+            appState.liveDraft.heats.push({ heat: nextHeatNum, lane: 'Inside' });
+            appState.liveDraft.heats.push({ heat: nextHeatNum, lane: 'Outside' });
+            ensureLiveDraftEntries();
+            renderLiveView();
+            persistState();
+            showToast(`Added Heat ${nextHeatNum} (Inside & Outside)`);
+        };
+
+        window.resetLiveDraft = function() {
+            appState.liveDraft = createDefaultLiveDraft(appState.rounds.length + 1, appState.roster);
+            sessionBestLapTimes = { 1: null, 2: null };
+            renderLiveView();
+            persistState();
+            showToast('Cleared Live GP telemetry sheet', 'purple');
+        };
+
+        window.updateLiveHeatCell = function(driverId, heatIdx, rawVal) {
+            const entry = appState.liveDraft.entries[driverId];
+            if (!entry) return;
+            const parsed = rawVal === '' ? null : parseFloat(rawVal);
+            entry.heatLaps[heatIdx] = isNaN(parsed) ? null : parsed;
+            const totalCell = document.getElementById(`live-total-${driverId}`);
+            if (totalCell) totalCell.textContent = sumLaps(entry.heatLaps).toFixed(1);
+            renderLivePreviewTower();
+            persistState();
+        };
+
+        window.updateLiveFastestLapCell = function(driverId, rawVal) {
+            const entry = appState.liveDraft.entries[driverId];
+            if (!entry) return;
+            const parsed = rawVal === '' ? null : parseFloat(rawVal);
+            entry.fastestLap = isNaN(parsed) ? null : parsed;
+            renderLivePreviewTower();
+            persistState();
+        };
+
+        function renderLiveEntryTable() {
+            const table = document.getElementById('live-entry-table');
+            if (!table) return;
+
+            const activeDrivers = appState.roster.filter(d => appState.liveDraft.entries[d.id]?.active !== false);
+            const headerCells = activeDrivers.map(d => `
+                <th class="px-2.5 py-2.5 text-center border-b border-white/10 min-w-[78px]">
+                    <div class="text-xs font-black uppercase text-white">${d.name}</div>
+                    <div class="text-[9px] font-extrabold uppercase tracking-wider" style="color: ${d.color}">${d.team}</div>
+                </th>
+            `).join('');
+
+            const heatRows = appState.liveDraft.heats.map((h, hIdx) => {
+                const inputs = activeDrivers.map(d => {
+                    const val = appState.liveDraft.entries[d.id]?.heatLaps?.[hIdx];
+                    return `
+                        <td class="p-1.5 text-center border-b border-white/5">
+                            <input type="number" step="0.1" min="0" placeholder="0.0"
+                                value="${val !== null && val !== undefined ? val : ''}"
+                                oninput="updateLiveHeatCell('${d.id}', ${hIdx}, this.value)"
+                                class="w-16 bg-[#0D1017] border border-white/10 focus:border-sky-400 rounded px-1.5 py-1.5 text-center font-mono text-xs font-bold text-white outline-none">
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="px-3 py-1.5 font-mono text-xs font-bold text-slate-400 border-b border-white/5 whitespace-nowrap">H${h.heat}</td>
+                        <td class="px-2 py-1.5 text-[11px] font-extrabold uppercase ${h.lane === 'Inside' ? 'text-sky-400' : 'text-amber-400'} border-b border-white/5 whitespace-nowrap">${h.lane}</td>
+                        ${inputs}
+                    </tr>
+                `;
+            }).join('');
+
+            const totalCells = activeDrivers.map(d => {
+                const total = sumLaps(appState.liveDraft.entries[d.id]?.heatLaps);
+                return `<td id="live-total-${d.id}" class="px-2 py-2.5 text-center font-mono font-black text-sm text-white tabular-nums">${total.toFixed(1)}</td>`;
+            }).join('');
+
+            const flCells = activeDrivers.map(d => {
+                const fl = appState.liveDraft.entries[d.id]?.fastestLap;
+                return `
+                    <td class="p-1.5 text-center">
+                        <input type="number" step="0.01" min="0" placeholder="0.00"
+                            value="${fl !== null && fl !== undefined ? fl : ''}"
+                            oninput="updateLiveFastestLapCell('${d.id}', this.value)"
+                            class="w-16 bg-[#181126] border border-purple-500/35 focus:border-purple-400 rounded px-1.5 py-1.5 text-center font-mono text-xs font-extrabold text-purple-200 outline-none">
+                    </td>
+                `;
+            }).join('');
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-[#0E1118]">
+                        <th class="px-3 py-2.5 text-[10px] font-extrabold uppercase text-slate-400 border-b border-white/10">Heat</th>
+                        <th class="px-2 py-2.5 text-[10px] font-extrabold uppercase text-slate-400 border-b border-white/10">Lane</th>
+                        ${headerCells}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${heatRows}
+                    <tr class="bg-[#151A25] border-t border-white/15">
+                        <td colspan="2" class="px-3 py-2.5 text-[11px] font-black uppercase text-white whitespace-nowrap">Total Laps</td>
+                        ${totalCells}
+                    </tr>
+                    <tr class="bg-[#140E20] border-t border-purple-500/25">
+                        <td colspan="2" class="px-3 py-2.5 text-[11px] font-black uppercase text-purple-300 whitespace-nowrap">Fastest (s)</td>
+                        ${flCells}
+                    </tr>
+                </tbody>
+            `;
+        }
+
+        function renderLivePreviewTower() {
+            const titleEl = document.getElementById('live-preview-title');
+            if (titleEl) titleEl.textContent = appState.liveDraft.name || 'Live Grand Prix';
+
+            const activeList = [];
+            const dnpList = [];
+
+            appState.roster.forEach(d => {
+                const entry = appState.liveDraft.entries[d.id];
+                if (entry && entry.active !== false) {
+                    activeList.push({
+                        id: d.id,
+                        name: d.name,
+                        team: d.team,
+                        color: d.color,
+                        totalLaps: sumLaps(entry.heatLaps),
+                        fastestLap: entry.fastestLap
+                    });
+                } else {
+                    dnpList.push(d.name);
+                }
+            });
+
+            activeList.sort((a, b) => b.totalLaps - a.totalLaps || (a.fastestLap ?? 999) - (b.fastestLap ?? 999));
+
+            let bestFL = null;
+            let bestFLDriver = null;
+            activeList.forEach(d => {
+                if (d.fastestLap !== null && d.fastestLap > 0 && (bestFL === null || d.fastestLap < bestFL)) {
+                    bestFL = d.fastestLap;
+                    bestFLDriver = d;
+                }
+            });
+
+            const flPill = document.getElementById('live-preview-fl-pill');
+            if (flPill) {
+                flPill.innerHTML = bestFL !== null
+                    ? `<span class="inline-block px-2 py-0.5 rounded bg-f1purple text-white font-mono text-[11px] font-black">FL: ${bestFLDriver.name} ${bestFL.toFixed(2)}s</span>`
+                    : `<span class="text-[10px] font-bold uppercase text-slate-500">No FL Yet</span>`;
+            }
+
+            const rowsEl = document.getElementById('live-tower-rows');
+            if (rowsEl) {
+                rowsEl.innerHTML = activeList.map((d, i) => {
+                    const isFL = bestFL !== null && d.fastestLap === bestFL;
+                    return `
+                        <div class="px-4 py-2.5 flex items-center justify-between gap-2 ${isFL ? 'bg-purple-950/25' : ''}">
+                            <div class="flex items-center gap-2.5 min-w-0 pr-2">
+                                <span class="w-6 h-6 rounded bg-white/10 font-mono text-xs font-black text-white flex items-center justify-center shrink-0">${i + 1}</span>
+                                <span class="w-1 h-6 rounded-full shrink-0" style="background-color: ${d.color}"></span>
+                                <div class="min-w-0">
+                                    <div class="font-black uppercase italic text-sm text-white pr-1.5 leading-tight">${d.name}</div>
+                                    <div class="text-[10px] font-bold uppercase" style="color: ${d.color}">${d.team}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 shrink-0">
+                                ${d.fastestLap !== null ? `<span class="font-mono text-xs font-extrabold ${isFL ? 'text-purple-300' : 'text-slate-400'}">${d.fastestLap.toFixed(2)}s</span>` : ''}
+                                <span class="font-mono font-black text-base text-white tabular-nums">${d.totalLaps.toFixed(1)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const dnpEl = document.getElementById('live-tower-dnp');
+            if (dnpEl) {
+                dnpEl.textContent = dnpList.length > 0
+                    ? `Yet to Race / Sitting Out: ${dnpList.join(', ')}`
+                    : 'All championship drivers active in this session';
+            }
+        }
+
+        window.publishLiveGP = function() {
+            const roundNum = appState.rounds.length + 1;
+            const newRoundId = `round-${Date.now()}`;
+            const results = {};
+
+            appState.roster.forEach(d => {
+                const entry = appState.liveDraft.entries[d.id];
+                const laps = entry ? sumLaps(entry.heatLaps) : 0;
+                const isFinished = entry && entry.active !== false && (laps > 0 || entry.fastestLap !== null);
+                results[d.id] = {
+                    team: d.team,
+                    color: d.color,
+                    heatLaps: entry ? [...entry.heatLaps] : [],
+                    fastestLap: entry?.fastestLap ?? null,
+                    status: isFinished ? 'FINISHED' : 'YET_TO_RACE'
+                };
+            });
+
+            const newRound = {
+                id: newRoundId,
+                roundNumber: roundNum,
+                name: appState.liveDraft.name || `Round ${roundNum} • Monthly Grand Prix`,
+                circuit: appState.liveDraft.name || `Round ${roundNum}`,
+                date: appState.liveDraft.date || 'Monthly GP',
+                status: 'COMPLETED',
+                heats: JSON.parse(JSON.stringify(appState.liveDraft.heats)),
+                results
+            };
+
+            appState.rounds.push(newRound);
+            appState.liveDraft = createDefaultLiveDraft(roundNum + 1, appState.roster);
+            selectedRoundId = newRoundId;
+            persistState();
+            switchView('standings');
+            showToast(`Published ${newRound.name} to Official Standings!`);
+        };
+
+        // =====================================================================
+        // ROSTER & CONSTRUCTOR MANAGEMENT
+        // =====================================================================
+        function renderRosterView() {
+            const grid = document.getElementById('roster-cards-grid');
+            if (!grid) return;
+
+            const teamOptions = Object.entries(TEAM_PRESETS).map(([tName, tColor]) =>
+                `<option value="${tName}|${tColor}">${tName}</option>`
+            ).join('');
+
+            grid.innerHTML = appState.roster.map(d => `
+                <div class="bg-[#0F1219] border border-white/10 rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0 pr-2">
+                        <span class="w-2 h-10 rounded-full shrink-0" style="background-color: ${d.color}"></span>
+                        <div class="min-w-0">
+                            <div class="font-black uppercase italic text-lg text-white pr-2 leading-tight">${d.name}</div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider" style="color: ${d.color}">${d.team}</div>
+                        </div>
+                    </div>
+                    <select onchange="updateDriverTeam('${d.id}', this.value)"
+                        class="bg-[#161B26] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white outline-none">
+                        ${Object.entries(TEAM_PRESETS).map(([tName, tColor]) =>
+                            `<option value="${tName}|${tColor}" ${d.team === tName ? 'selected' : ''}>${tName}</option>`
+                        ).join('')}
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        window.updateDriverTeam = function(driverId, packedTeam) {
+            const [team, color] = packedTeam.split('|');
+            const driver = appState.roster.find(d => d.id === driverId);
+            if (!driver) return;
+            driver.team = team;
+            driver.color = color;
+            renderAll();
+            persistState();
+            showToast(`Updated ${driver.name} to ${team}`);
+        };
+
+        window.addNewDriver = function(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('new-driver-name');
+            const teamSelect = document.getElementById('new-driver-team');
+            const rawName = nameInput.value.trim();
+            if (!rawName) return;
+
+            const [team, color] = teamSelect.value.split('|');
+            const id = rawName.toLowerCase().replace(/[^a-z0-9]/g, '') + '_' + Date.now().toString(36).slice(-3);
+
+            appState.roster.push({ id, name: rawName, team, color });
+            ensureLiveDraftEntries();
+            nameInput.value = '';
+            renderAll();
+            persistState();
+            showToast(`Added ${rawName} (${team}) to the grid`);
+        };
+
+        function renderAll() {
+            if (currentView === 'standings') renderStandingsView();
+            if (currentView === 'live') renderLiveView();
+            if (currentView === 'roster') renderRosterView();
+        }
+
+        // Initial Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBroadcastLogos();
+            initRoiDragHandlers();
+            renderAll();
+            initPersistence();
+        });
+    </script>
+</body>
+</html>
